@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium bulk delete inbox UI with selection, select all, delete and undo.">
+<title>Bulk Delete Inbox UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>BULK DELETE INBOX<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="section basic-section">
+    <h2>BASIC DELETE UI</h2>
+    <div class="inbox basic-inbox" id="basic-inbox">
+      <div class="inbox-header">
+        <div><h3>Inbox</h3><p><span id="basic-count">2</span> Messages</p></div>
+        <label class="select-all"><input type="checkbox" id="basic-all"><span>Select All</span></label>
+      </div>
+      <div class="message-list" id="basic-list">
+        <article class="message" data-id="basic-sneha">
+          <label class="checkbox-wrap"><input class="message-check" type="checkbox" aria-label="Select Sneha Sharma"></label>
+          <div class="avatar green">S</div>
+          <div class="message-copy"><h4>Sneha Sharma</h4><p>Project files are ready.</p></div>
+          <time>3h ago</time>
+        </article>
+        <article class="message" data-id="basic-rahul">
+          <label class="checkbox-wrap"><input class="message-check" type="checkbox" aria-label="Select Rahul Verma"></label>
+          <div class="avatar pink">R</div>
+          <div class="message-copy"><h4>Rahul Verma</h4><p>Thanks for your support!</p></div>
+          <time>5h ago</time>
+        </article>
+      </div>
+      <button class="basic-delete" id="basic-delete" type="button" disabled><span>▤</span> Delete Selected</button>
+      <p class="empty-state" id="basic-empty" hidden>No messages in your inbox.</p>
+    </div>
+  </section>
+
+  <section class="section premium-section">
+    <h2>PREMIUM DELETE UI</h2>
+    <div class="inbox premium-inbox" id="premium-inbox">
+      <div class="inbox-header">
+        <div class="premium-title">
+          <span class="inbox-icon" aria-hidden="true">⇩</span>
+          <div><h3>Inbox</h3><p><span id="premium-count">3</span> Messages</p></div>
+        </div>
+        <label class="select-all premium-select-all"><input type="checkbox" id="premium-all"><span>Select All</span></label>
+      </div>
+      <div class="message-list" id="premium-list">
+        <article class="message" data-id="premium-arjun">
+          <label class="checkbox-wrap premium-checkbox"><input class="message-check" type="checkbox" aria-label="Select Arjun Verma"><span class="custom-check"></span></label>
+          <div class="avatar blue">A</div>
+          <div class="message-copy"><h4>Arjun Verma</h4><p>Let's meet tomorrow at 10 AM.</p></div>
+          <time>2h ago</time>
+        </article>
+        <article class="message" data-id="premium-sneha">
+          <label class="checkbox-wrap premium-checkbox"><input class="message-check" type="checkbox" aria-label="Select Sneha Sharma"><span class="custom-check"></span></label>
+          <div class="avatar green">S</div>
+          <div class="message-copy"><h4>Sneha Sharma</h4><p>Project files are ready.</p></div>
+          <time>3h ago</time>
+        </article>
+        <article class="message" data-id="premium-rahul">
+          <label class="checkbox-wrap premium-checkbox"><input class="message-check" type="checkbox" aria-label="Select Rahul Verma"><span class="custom-check"></span></label>
+          <div class="avatar pink">R</div>
+          <div class="message-copy"><h4>Rahul Verma</h4><p>Thanks for your support!</p></div>
+          <time>5h ago</time>
+        </article>
+      </div>
+      <div class="premium-action-bar">
+        <button class="premium-delete" id="premium-delete" type="button" disabled><span>▤</span><span>Delete <b id="selected-count">0</b> Selected</span></button>
+        <span class="action-divider"></span>
+        <button class="undo-button" id="undo-button" type="button" disabled><span>↶</span> Undo</button>
+      </div>
+      <p class="empty-state" id="premium-empty" hidden>No messages in your inbox.</p>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <div class="code-grid">
+      <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+        <pre><code>&lt;div class="inbox-card premium-card"&gt;
+  &lt;div class="inbox-header"&gt;...&lt;/div&gt;
+  &lt;div class="message-list"&gt;
+    &lt;label class="premium-checkbox"&gt;
+      &lt;input type="checkbox"
+        class="premium-check"&gt;
+      &lt;span class="custom-check"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;div class="avatar"&gt;A&lt;/div&gt;
+    &lt;div class="message-info"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-action-bar"&gt;
+    &lt;button class="premium-delete-btn"&gt;
+      Delete Selected
+    &lt;/button&gt;
+    &lt;button class="undo-btn"&gt;Undo&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </article>
+      <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+        <pre><code>.premium-checkbox { opacity: 1; }
+.premium-check {
+  border: 2px solid #c9cdd4;
+  border-radius: 7px;
+  background: #fff;
+}
+.premium-checkbox:has(input:checked) .custom-check {
+  background: linear-gradient(135deg,
+    #5e50e8, #8b65f5);
+  border-color: #7b59e9;
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(116, 69, 230, .25);
+}
+.premium-action-bar {
+  background: linear-gradient(110deg,
+    #6026eb, #9226ef);
+  box-shadow: 0 9px 20px rgba(103, 38, 221, .27);
+}</code></pre>
+      </article>
+    </div>
+    <article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header>
+      <pre><code>deletedMessages.forEach(item =&gt;
+  item.element.classList.add("is-removing")
+);
+setTimeout(() =&gt; {
+  deletedMessages.forEach(item =&gt; item.element.remove());
+  updateMessageCount(".premium-section");
+  updateSelectionUI();
+  showDeleteToast(deletedCount);
+}, 250);</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-icon">✓</span><span id="toast-message">Messages deleted</span>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
